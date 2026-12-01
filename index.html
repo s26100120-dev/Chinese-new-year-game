@@ -1,605 +1,598 @@
-{\rtf1\ansi\ansicpg1252\cocoartf2870
-\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
-{\colortbl;\red255\green255\blue255;}
-{\*\expandedcolortbl;;}
-\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
-\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paper-Cut Sprint</title>
+  <style>
+    :root {
+      --red: #a91f2c;
+      --dark-red: #761722;
+      --cream: #fff8e9;
+      --gold: #e8b951;
+      --ink: #342624;
+      --muted: #695b53;
+      --green: #246b4a;
+    }
 
-\f0\fs24 \cf0 <!DOCTYPE html>\
-<html lang="en">\
-<head>\
-  <meta charset="UTF-8">\
-  <meta name="viewport" content="width=device-width, initial-scale=1">\
-  <title>Paper-Cut Sprint</title>\
-  <style>\
-    :root \{\
-      --red: #a91f2c;\
-      --dark-red: #761722;\
-      --cream: #fff8e9;\
-      --gold: #e8b951;\
-      --ink: #342624;\
-      --muted: #695b53;\
-      --green: #246b4a;\
-    \}\
-\
-    * \{ box-sizing: border-box; \}\
-\
-    body \{\
-      margin: 0;\
-      min-height: 100vh;\
-      padding: 16px;\
-      display: grid;\
-      place-items: center;\
-      color: var(--ink);\
-      background:\
-        radial-gradient(circle at top, #fff3d9 0%, transparent 55%),\
-        #f5e9d2;\
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;\
-      line-height: 1.45;\
-    \}\
-\
-    button \{ font: inherit; \}\
-\
-    .game \{\
-      width: min(760px, 100%);\
-      overflow: hidden;\
-      background: var(--cream);\
-      border: 3px solid var(--red);\
-      border-radius: 22px;\
-      box-shadow: 0 14px 40px #4d271d24;\
-    \}\
-\
-    header \{\
-      padding: 20px;\
-      color: white;\
-      text-align: center;\
-      background: var(--red);\
-      border-bottom: 6px double var(--gold);\
-    \}\
-\
-    .theme \{\
-      display: inline-block;\
-      padding: 4px 12px;\
-      border: 1px solid #ffffff99;\
-      border-radius: 999px;\
-      font-size: .85rem;\
-    \}\
-\
-    h1 \{\
-      margin: 8px 0 4px;\
-      font-size: clamp(1.9rem, 6vw, 2.7rem);\
-      line-height: 1.1;\
-    \}\
-\
-    header p \{ margin: 6px 0 0; \}\
-\
-    main \{ padding: 20px; \}\
-\
-    .intro, .board \{\
-      max-width: 620px;\
-      margin: 0 auto;\
-      text-align: center;\
-    \}\
-\
-    .intro \{ padding: 8px 8px 18px; \}\
-    .intro p \{ margin: 8px 0; \}\
-\
-    .rules \{\
-      display: flex;\
-      flex-wrap: wrap;\
-      justify-content: center;\
-      gap: 8px;\
-      margin: 14px 0 18px;\
-    \}\
-\
-    .rule \{\
-      padding: 7px 11px;\
-      background: #fff0d6;\
-      border: 1px solid #ead4a6;\
-      border-radius: 999px;\
-      font-size: .9rem;\
-      font-weight: 700;\
-    \}\
-\
-    .stats \{\
-      display: grid;\
-      grid-template-columns: repeat(4, 1fr);\
-      gap: 8px;\
-      margin-bottom: 14px;\
-    \}\
-\
-    .stat \{\
-      padding: 9px 5px;\
-      background: #fffdf7;\
-      border: 1px solid #ead9bc;\
-      border-radius: 12px;\
-    \}\
-\
-    .stat-label \{\
-      display: block;\
-      color: var(--muted);\
-      font-size: .76rem;\
-      font-weight: 700;\
-      text-transform: uppercase;\
-      letter-spacing: .04em;\
-    \}\
-\
-    .stat-value \{\
-      display: block;\
-      min-height: 1.4em;\
-      font-size: 1.2rem;\
-      font-weight: 900;\
-    \}\
-\
-    .time-low \{ color: var(--red); animation: pulse .6s infinite alternate; \}\
-\
-    .board \{\
-      padding: 22px;\
-      background: #fffdf7;\
-      border: 2px solid #ead9bc;\
-      border-radius: 18px;\
-    \}\
-\
-    .round-label \{\
-      color: var(--red);\
-      font-size: .85rem;\
-      font-weight: 900;\
-      letter-spacing: .08em;\
-      text-transform: uppercase;\
-    \}\
-\
-    h2 \{\
-      margin: 8px 0;\
-      font-size: clamp(1.3rem, 4vw, 1.8rem);\
-    \}\
-\
-    .prompt \{\
-      max-width: 500px;\
-      margin: 0 auto;\
-      color: var(--muted);\
-    \}\
-\
-    .paper-stage \{\
-      display: grid;\
-      place-items: center;\
-      min-height: 116px;\
-      margin: 8px 0;\
-    \}\
-\
-    .paper \{\
-      display: grid;\
-      place-items: center;\
-      width: 82px;\
-      height: 82px;\
-      color: #fff5df;\
-      background: var(--red);\
-      border: 5px solid #8e1926;\
-      box-shadow: 6px 7px 0 var(--gold);\
-      font-size: 2rem;\
-      transition: transform .35s, border-radius .35s;\
-    \}\
-\
-    .paper.folded \{\
-      transform: rotate(45deg) scale(.77);\
-      border-radius: 9px;\
-    \}\
-\
-    .paper.folded span \{ transform: rotate(-45deg); \}\
-\
-    .choices \{\
-      display: grid;\
-      grid-template-columns: repeat(3, 1fr);\
-      gap: 11px;\
-      margin: 12px 0;\
-    \}\
-\
-    .choice \{\
-      min-height: 126px;\
-      padding: 12px 7px;\
-      color: var(--ink);\
-      background: #fff8e9;\
-      border: 2px solid #dfc99f;\
-      border-radius: 15px;\
-      cursor: pointer;\
-      transition: transform .14s, border-color .14s, background .14s;\
-    \}\
-\
-    .choice:hover:not(:disabled),\
-    .choice:focus-visible \{\
-      transform: translateY(-4px) rotate(-1deg);\
-      border-color: var(--red);\
-      outline: 3px solid #e8b95188;\
-      outline-offset: 2px;\
-    \}\
-\
-    .choice:disabled \{ cursor: default; \}\
-\
-    .choice-icon \{\
-      display: block;\
-      margin-bottom: 4px;\
-      font-size: 2.5rem;\
-      line-height: 1.1;\
-    \}\
-\
-    .choice strong \{ display: block; \}\
-\
-    .choice.correct \{\
-      background: #e5f3e9;\
-      border-color: var(--green);\
-      animation: pop .35s ease;\
-    \}\
-\
-    .choice.wrong \{\
-      background: #fff0df;\
-      border-color: var(--red);\
-      animation: shake .3s ease;\
-    \}\
-\
-    .message \{\
-      min-height: 54px;\
-      margin-top: 12px;\
-      padding: 10px 12px;\
-      color: var(--muted);\
-      background: #f6eddb;\
-      border-radius: 12px;\
-      text-align: left;\
-    \}\
-\
-    .message.good \{\
-      color: #164d36;\
-      background: #e5f3e9;\
-      border: 1px solid #b5d9c0;\
-    \}\
-\
-    .message.try \{\
-      color: #71311e;\
-      background: #fff0df;\
-      border: 1px solid #efd0a9;\
-    \}\
-\
-    .action \{\
-      min-height: 48px;\
-      margin-top: 12px;\
-      padding: 10px 24px;\
-      color: white;\
-      background: var(--red);\
-      border: 0;\
-      border-radius: 999px;\
-      box-shadow: 0 4px 0 var(--dark-red);\
-      font-weight: 900;\
-      cursor: pointer;\
-    \}\
-\
-    .action:hover \{ background: #8e1926; \}\
-\
-    .action:focus-visible \{\
-      outline: 3px solid var(--gold);\
-      outline-offset: 3px;\
-    \}\
-\
-    .hidden \{ display: none !important; \}\
-\
-    .end-emoji \{ font-size: 3.4rem; \}\
-    .end-score \{ color: var(--red); font-size: 1.6rem; font-weight: 900; \}\
-\
-    footer \{\
-      max-width: 620px;\
-      margin: 14px auto 0;\
-      color: var(--muted);\
-      font-size: .88rem;\
-      text-align: center;\
-    \}\
-\
-    @keyframes pop \{\
-      50% \{ transform: scale(1.08); \}\
-    \}\
-\
-    @keyframes shake \{\
-      25% \{ transform: translateX(-5px); \}\
-      75% \{ transform: translateX(5px); \}\
-    \}\
-\
-    @keyframes pulse \{\
-      to \{ transform: scale(1.08); \}\
-    \}\
-\
-    @media (max-width: 520px) \{\
-      body \{ padding: 9px; \}\
-      main \{ padding: 14px; \}\
-      header \{ padding: 18px 12px; \}\
-      .board \{ padding: 16px 10px; \}\
-      .choices \{ gap: 6px; \}\
-      .choice \{ min-height: 112px; padding: 9px 3px; \}\
-      .choice-icon \{ font-size: 2rem; \}\
-      .stats \{ gap: 5px; \}\
-      .stat-value \{ font-size: 1rem; \}\
-    \}\
-\
-    @media (prefers-reduced-motion: reduce) \{\
-      *, *::before, *::after \{\
-        animation-duration: .01ms !important;\
-        transition-duration: .01ms !important;\
-      \}\
-    \}\
-  </style>\
-</head>\
-<body>\
-  <div class="game">\
-    <header>\
-      <span class="theme">Cultural heritage \'b7 Chinese paper-cutting</span>\
-      <h1>Paper-Cut Sprint</h1>\
-      <p>Cut the right symbol before time runs out!</p>\
-    </header>\
-\
-    <main>\
-      <section class="intro" id="intro">\
-        <p>\
-          Red paper cuts are a folk art often displayed at festivals and\
-          celebrations. Many designs use pictures to express good wishes.\
-        </p>\
-        <div class="rules" aria-label="Game rules">\
-          <span class="rule">\uc0\u9201  60 seconds</span>\
-          <span class="rule">\uc0\u10084 \u65039  3 lives</span>\
-          <span class="rule">\uc0\u10024  Streaks earn bonus points</span>\
-        </div>\
-        <button class="action" id="startButton" type="button">Start the challenge!</button>\
-      </section>\
-\
-      <section id="gameScreen" class="hidden">\
-        <div class="stats" aria-label="Game stats">\
-          <div class="stat">\
-            <span class="stat-label">Time</span>\
-            <span class="stat-value" id="time">60</span>\
-          </div>\
-          <div class="stat">\
-            <span class="stat-label">Score</span>\
-            <span class="stat-value" id="score">0</span>\
-          </div>\
-          <div class="stat">\
-            <span class="stat-label">Lives</span>\
-            <span class="stat-value" id="lives">\uc0\u10084 \u65039 \u10084 \u65039 \u10084 \u65039 </span>\
-          </div>\
-          <div class="stat">\
-            <span class="stat-label">Streak</span>\
-            <span class="stat-value" id="streak">0</span>\
-          </div>\
-        </div>\
-\
-        <section class="board" aria-live="polite">\
-          <div class="round-label" id="roundLabel">Wish 1</div>\
-          <h2 id="question"></h2>\
-          <p class="prompt" id="prompt"></p>\
-\
-          <div class="paper-stage">\
-            <div class="paper" id="paper" aria-hidden="true"><span>\uc0\u9639 </span></div>\
-          </div>\
-\
-          <div class="choices" id="choices" aria-label="Choose a paper-cut motif"></div>\
-          <div class="message" id="message" role="status">Choose a motif!</div>\
-        </section>\
-      </section>\
-\
-      <section class="board hidden" id="endScreen" aria-live="polite">\
-        <div class="end-emoji" id="endEmoji">\uc0\u55356 \u57326 </div>\
-        <h2 id="endTitle">Challenge complete!</h2>\
-        <p class="end-score" id="finalScore"></p>\
-        <p id="endMessage"></p>\
-        <button class="action" id="playAgainButton" type="button">Play again</button>\
-      </section>\
-\
-      <footer>\
-        Symbol meanings can vary between regions and families. Every correct match\
-        reveals a little more about the art.\
-      </footer>\
-    </main>\
-  </div>\
-\
-  <script>\
-    const symbols = [\
-      \{\
-        id: "fish",\
-        name: "Fish",\
-        icon: "\uc0\u55357 \u56351 ",\
-        wish: "A family hopes for plenty to share.",\
-        question: "Which motif is often used to wish for abundance?",\
-        fact: "Fish are often linked with abundance in Chinese art. The Chinese word for fish sounds like a word for \'93surplus.\'94"\
-      \},\
-      \{\
-        id: "peach",\
-        name: "Peach",\
-        icon: "\uc0\u55356 \u57169 ",\
-        wish: "A child wants to wish a grandparent a long life.",\
-        question: "Which motif is often used as a wish for longevity?",\
-        fact: "Peaches are a familiar symbol of long life in Chinese stories and art."\
-      \},\
-      \{\
-        id: "magpie",\
-        name: "Magpie",\
-        icon: "\uc0\u55357 \u56358 ",\
-        wish: "A family hopes that happy news will arrive.",\
-        question: "Which bird is often linked with good news?",\
-        fact: "In many Chinese traditions, a magpie is linked with happy news."\
-      \},\
-      \{\
-        id: "bat",\
-        name: "Bat",\
-        icon: "\uc0\u55358 \u56711 ",\
-        wish: "Someone hopes for good fortune.",\
-        question: "Which animal can be used as a sign of good fortune?",\
-        fact: "The Chinese word for bat sounds like the word for good fortune, so bats can appear in lucky designs."\
-      \},\
-      \{\
-        id: "pomegranate",\
-        name: "Pomegranate",\
-        icon: "\uc0\u55356 \u57166 ",\
-        wish: "A family wishes for a lively, growing family.",\
-        question: "Which fruit can stand for many children or a growing family?",\
-        fact: "Because it holds many seeds, the pomegranate can be a symbol of a large family and many descendants."\
-      \},\
-      \{\
-        id: "lotus",\
-        name: "Lotus",\
-        icon: "\uc0\u55358 \u57015 ",\
-        wish: "Someone wants to show a wish for purity and goodness.",\
-        question: "Which flower is often linked with purity?",\
-        fact: "The lotus grows from muddy water and blooms clean, so it is often used as a symbol of purity."\
-      \}\
-    ];\
-\
-    const $ = (id) => document.getElementById(id);\
-    let score = 0;\
-    let lives = 3;\
-    let streak = 0;\
-    let seconds = 60;\
-    let questionNumber = 0;\
-    let currentAnswer = null;\
-    let locked = false;\
-    let timerId = null;\
-    let advanceId = null;\
-\
-    function shuffle(list) \{\
-      const copy = [...list];\
-      for (let i = copy.length - 1; i > 0; i--) \{\
-        const j = Math.floor(Math.random() * (i + 1));\
-        [copy[i], copy[j]] = [copy[j], copy[i]];\
-      \}\
-      return copy;\
-    \}\
-\
-    function updateStats() \{\
-      $("time").textContent = seconds;\
-      $("time").classList.toggle("time-low", seconds <= 10);\
-      $("score").textContent = score;\
-      $("lives").textContent = "\uc0\u10084 \u65039 ".repeat(lives) + "\u55357 \u56740 ".repeat(3 - lives);\
-      $("streak").textContent = streak;\
-    \}\
-\
-    function nextQuestion() \{\
-      if (lives <= 0 || seconds <= 0) \{\
-        endGame();\
-        return;\
-      \}\
-\
-      locked = false;\
-      questionNumber++;\
-\
-      const answer = symbols[Math.floor(Math.random() * symbols.length)];\
-      currentAnswer = answer;\
-\
-      $("roundLabel").textContent = `Wish $\{questionNumber\}`;\
-      $("question").textContent = answer.wish;\
-      $("prompt").textContent = answer.question;\
-      $("paper").classList.remove("folded");\
-      $("message").className = "message";\
-      $("message").textContent = "Pick the paper-cut symbol that matches the wish!";\
-\
-      const wrongChoices = shuffle(symbols.filter((item) => item.id !== answer.id)).slice(0, 2);\
-      const options = shuffle([answer, ...wrongChoices]);\
-      const box = $("choices");\
-      box.innerHTML = "";\
-\
-      options.forEach((symbol) => \{\
-        const button = document.createElement("button");\
-        button.type = "button";\
-        button.className = "choice";\
-        button.innerHTML = `\
-          <span class="choice-icon" aria-hidden="true">$\{symbol.icon\}</span>\
-          <strong>$\{symbol.name\}</strong>\
-        `;\
-        button.setAttribute("aria-label", symbol.name);\
-        button.addEventListener("click", () => pickSymbol(symbol, button));\
-        box.appendChild(button);\
-      \});\
-    \}\
-\
-    function pickSymbol(symbol, button) \{\
-      if (locked) return;\
-      locked = true;\
-\
-      const buttons = $("choices").querySelectorAll("button");\
-      buttons.forEach((item) => item.disabled = true);\
-\
-      if (symbol.id === currentAnswer.id) \{\
-        streak++;\
-        const bonus = streak >= 3 ? 50 : 0;\
-        score += 100 + bonus;\
-        button.classList.add("correct");\
-        $("paper").classList.add("folded");\
-        $("message").className = "message good";\
-        $("message").innerHTML =\
-          `<strong>Great cut! +$\{100 + bonus\} points.</strong> ` +\
-          `$\{streak >= 3 ? "Streak bonus! " : ""\}$\{currentAnswer.fact\}`;\
-      \} else \{\
-        lives--;\
-        streak = 0;\
-        seconds = Math.max(0, seconds - 4);\
-        button.classList.add("wrong");\
-        buttons.forEach((item) => \{\
-          if (item.textContent.includes(currentAnswer.name)) item.classList.add("correct");\
-        \});\
-        $("message").className = "message try";\
-        $("message").innerHTML =\
-          `<strong>Oops! One life and 4 seconds lost.</strong> ` +\
-          `$\{currentAnswer.name\}: $\{currentAnswer.fact\}`;\
-      \}\
-\
-      updateStats();\
-\
-      advanceId = setTimeout(() => \{\
-        if (lives <= 0 || seconds <= 0) endGame();\
-        else nextQuestion();\
-      \}, 1700);\
-    \}\
-\
-    function startGame() \{\
-      clearInterval(timerId);\
-      clearTimeout(advanceId);\
-\
-      score = 0;\
-      lives = 3;\
-      streak = 0;\
-      seconds = 60;\
-      questionNumber = 0;\
-\
-      $("intro").classList.add("hidden");\
-      $("endScreen").classList.add("hidden");\
-      $("gameScreen").classList.remove("hidden");\
-\
-      updateStats();\
-      nextQuestion();\
-\
-      timerId = setInterval(() => \{\
-        seconds--;\
-        updateStats();\
-        if (seconds <= 0) endGame();\
-      \}, 1000);\
-    \}\
-\
-    function endGame() \{\
-      clearInterval(timerId);\
-      clearTimeout(advanceId);\
-      $("gameScreen").classList.add("hidden");\
-      $("endScreen").classList.remove("hidden");\
-\
-      $("finalScore").textContent = `Your score: $\{score\}`;\
-\
-      if (score >= 1000) \{\
-        $("endEmoji").textContent = "\uc0\u55356 \u57286 ";\
-        $("endTitle").textContent = "Paper-cut champion!";\
-        $("endMessage").textContent = "Amazing matching! You learned several wishes hidden in traditional motifs.";\
-      \} else if (score > 0) \{\
-        $("endEmoji").textContent = "\uc0\u55356 \u57326 ";\
-        $("endTitle").textContent = "Lovely work!";\
-        $("endMessage").textContent = "You made a start. Play again to discover more motifs and beat your score.";\
-      \} else \{\
-        $("endEmoji").textContent = "\uc0\u9986 \u65039 ";\
-        $("endTitle").textContent = "Ready for another try?";\
-        $("endMessage").textContent = "Take your time with the symbols, then see how many wishes you can match.";\
-      \}\
-    \}\
-\
-    $("startButton").addEventListener("click", startGame);\
-    $("playAgainButton").addEventListener("click", startGame);\
-  </script>\
-</body>\
-</html>}
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 16px;
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top, #fff3d9 0%, transparent 55%),
+        #f5e9d2;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.45;
+    }
+
+    button { font: inherit; }
+
+    .game {
+      width: min(760px, 100%);
+      overflow: hidden;
+      background: var(--cream);
+      border: 3px solid var(--red);
+      border-radius: 22px;
+      box-shadow: 0 14px 40px #4d271d24;
+    }
+
+    header {
+      padding: 20px;
+      color: white;
+      text-align: center;
+      background: var(--red);
+      border-bottom: 6px double var(--gold);
+    }
+
+    .theme {
+      display: inline-block;
+      padding: 4px 12px;
+      border: 1px solid #ffffff99;
+      border-radius: 999px;
+      font-size: .85rem;
+    }
+
+    h1 {
+      margin: 8px 0 4px;
+      font-size: clamp(1.9rem, 6vw, 2.7rem);
+      line-height: 1.1;
+    }
+
+    header p { margin: 6px 0 0; }
+
+    main { padding: 20px; }
+
+    .intro, .board {
+      max-width: 620px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .intro { padding: 8px 8px 18px; }
+    .intro p { margin: 8px 0; }
+
+    .rules {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+
+    .rule {
+      padding: 7px 11px;
+      background: #fff0d6;
+      border: 1px solid #ead4a6;
+      border-radius: 999px;
+      font-size: .9rem;
+      font-weight: 700;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .stat {
+      padding: 9px 5px;
+      background: #fffdf7;
+      border: 1px solid #ead9bc;
+      border-radius: 12px;
+    }
+
+    .stat-label {
+      display: block;
+      color: var(--muted);
+      font-size: .76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+
+    .stat-value {
+      display: block;
+      min-height: 1.4em;
+      font-size: 1.2rem;
+      font-weight: 900;
+    }
+
+    .time-low { color: var(--red); animation: pulse .6s infinite alternate; }
+
+    .board {
+      padding: 22px;
+      background: #fffdf7;
+      border: 2px solid #ead9bc;
+      border-radius: 18px;
+    }
+
+    .round-label {
+      color: var(--red);
+      font-size: .85rem;
+      font-weight: 900;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 8px 0;
+      font-size: clamp(1.3rem, 4vw, 1.8rem);
+    }
+
+    .prompt {
+      max-width: 500px;
+      margin: 0 auto;
+      color: var(--muted);
+    }
+
+    .paper-stage {
+      display: grid;
+      place-items: center;
+      min-height: 116px;
+      margin: 8px 0;
+    }
+
+    .paper {
+      display: grid;
+      place-items: center;
+      width: 82px;
+      height: 82px;
+      color: #fff5df;
+      background: var(--red);
+      border: 5px solid #8e1926;
+      box-shadow: 6px 7px 0 var(--gold);
+      font-size: 2rem;
+      transition: transform .35s, border-radius .35s;
+    }
+
+    .paper.folded {
+      transform: rotate(45deg) scale(.77);
+      border-radius: 9px;
+    }
+
+    .paper.folded span { transform: rotate(-45deg); }
+
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 11px;
+      margin: 12px 0;
+    }
+
+    .choice {
+      min-height: 126px;
+      padding: 12px 7px;
+      color: var(--ink);
+      background: #fff8e9;
+      border: 2px solid #dfc99f;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: transform .14s, border-color .14s, background .14s;
+    }
+
+    .choice:hover:not(:disabled),
+    .choice:focus-visible {
+      transform: translateY(-4px) rotate(-1deg);
+      border-color: var(--red);
+      outline: 3px solid #e8b95188;
+      outline-offset: 2px;
+    }
+
+    .choice:disabled { cursor: default; }
+
+    .choice-icon {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 2.5rem;
+      line-height: 1.1;
+    }
+
+    .choice strong { display: block; }
+
+    .choice.correct {
+      background: #e5f3e9;
+      border-color: var(--green);
+      animation: pop .35s ease;
+    }
+
+    .choice.wrong {
+      background: #fff0df;
+      border-color: var(--red);
+      animation: shake .3s ease;
+    }
+
+    .message {
+      min-height: 54px;
+      margin-top: 12px;
+      padding: 10px 12px;
+      color: var(--muted);
+      background: #f6eddb;
+      border-radius: 12px;
+      text-align: left;
+    }
+
+    .message.good {
+      color: #164d36;
+      background: #e5f3e9;
+      border: 1px solid #b5d9c0;
+    }
+
+    .message.try {
+      color: #71311e;
+      background: #fff0df;
+      border: 1px solid #efd0a9;
+    }
+
+    .action {
+      min-height: 48px;
+      margin-top: 12px;
+      padding: 10px 24px;
+      color: white;
+      background: var(--red);
+      border: 0;
+      border-radius: 999px;
+      box-shadow: 0 4px 0 var(--dark-red);
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .action:hover { background: #8e1926; }
+
+    .action:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .hidden { display: none !important; }
+
+    .end-emoji { font-size: 3.4rem; }
+    .end-score { color: var(--red); font-size: 1.6rem; font-weight: 900; }
+
+    footer {
+      max-width: 620px;
+      margin: 14px auto 0;
+      color: var(--muted);
+      font-size: .88rem;
+      text-align: center;
+    }
+
+    @keyframes pop {
+      50% { transform: scale(1.08); }
+    }
+
+    @keyframes shake {
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    @keyframes pulse {
+      to { transform: scale(1.08); }
+    }
+
+    @media (max-width: 520px) {
+      body { padding: 9px; }
+      main { padding: 14px; }
+      header { padding: 18px 12px; }
+      .board { padding: 16px 10px; }
+      .choices { gap: 6px; }
+      .choice { min-height: 112px; padding: 9px 3px; }
+      .choice-icon { font-size: 2rem; }
+      .stats { gap: 5px; }
+      .stat-value { font-size: 1rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="game">
+    <header>
+      <span class="theme">Cultural heritage · Chinese paper-cutting</span>
+      <h1>Paper-Cut Sprint</h1>
+      <p>Cut the right symbol before time runs out!</p>
+    </header>
+
+    <main>
+      <section class="intro" id="intro">
+        <p>
+          Red paper cuts are a folk art often displayed at festivals and
+          celebrations. Many designs use pictures to express good wishes.
+        </p>
+        <div class="rules" aria-label="Game rules">
+          <span class="rule">⏱ 60 seconds</span>
+          <span class="rule">❤️ 3 lives</span>
+          <span class="rule">✨ Streaks earn bonus points</span>
+        </div>
+        <button class="action" id="startButton" type="button">Start the challenge!</button>
+      </section>
+
+      <section id="gameScreen" class="hidden">
+        <div class="stats" aria-label="Game stats">
+          <div class="stat">
+            <span class="stat-label">Time</span>
+            <span class="stat-value" id="time">60</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Score</span>
+            <span class="stat-value" id="score">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Lives</span>
+            <span class="stat-value" id="lives">❤️❤️❤️</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Streak</span>
+            <span class="stat-value" id="streak">0</span>
+          </div>
+        </div>
+
+        <section class="board" aria-live="polite">
+          <div class="round-label" id="roundLabel">Wish 1</div>
+          <h2 id="question"></h2>
+          <p class="prompt" id="prompt"></p>
+
+          <div class="paper-stage">
+            <div class="paper" id="paper" aria-hidden="true"><span>▧</span></div>
+          </div>
+
+          <div class="choices" id="choices" aria-label="Choose a paper-cut motif"></div>
+          <div class="message" id="message" role="status">Choose a motif!</div>
+        </section>
+      </section>
+
+      <section class="board hidden" id="endScreen" aria-live="polite">
+        <div class="end-emoji" id="endEmoji">🏮</div>
+        <h2 id="endTitle">Challenge complete!</h2>
+        <p class="end-score" id="finalScore"></p>
+        <p id="endMessage"></p>
+        <button class="action" id="playAgainButton" type="button">Play again</button>
+      </section>
+
+      <footer>
+        Symbol meanings can vary between regions and families. Every correct match
+        reveals a little more about the art.
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    const symbols = [
+      {
+        id: "fish",
+        name: "Fish",
+        icon: "🐟",
+        wish: "A family hopes for plenty to share.",
+        question: "Which motif is often used to wish for abundance?",
+        fact: "Fish are often linked with abundance in Chinese art. The Chinese word for fish sounds like a word for “surplus.”"
+      },
+      {
+        id: "peach",
+        name: "Peach",
+        icon: "🍑",
+        wish: "A child wants to wish a grandparent a long life.",
+        question: "Which motif is often used as a wish for longevity?",
+        fact: "Peaches are a familiar symbol of long life in Chinese stories and art."
+      },
+      {
+        id: "magpie",
+        name: "Magpie",
+        icon: "🐦",
+        wish: "A family hopes that happy news will arrive.",
+        question: "Which bird is often linked with good news?",
+        fact: "In many Chinese traditions, a magpie is linked with happy news."
+      },
+      {
+        id: "bat",
+        name: "Bat",
+        icon: "🦇",
+        wish: "Someone hopes for good fortune.",
+        question: "Which animal can be used as a sign of good fortune?",
+        fact: "The Chinese word for bat sounds like the word for good fortune, so bats can appear in lucky designs."
+      },
+      {
+        id: "pomegranate",
+        name: "Pomegranate",
+        icon: "🍎",
+        wish: "A family wishes for a lively, growing family.",
+        question: "Which fruit can stand for many children or a growing family?",
+        fact: "Because it holds many seeds, the pomegranate can be a symbol of a large family and many descendants."
+      },
+      {
+        id: "lotus",
+        name: "Lotus",
+        icon: "🪷",
+        wish: "Someone wants to show a wish for purity and goodness.",
+        question: "Which flower is often linked with purity?",
+        fact: "The lotus grows from muddy water and blooms clean, so it is often used as a symbol of purity."
+      }
+    ];
+
+    const $ = (id) => document.getElementById(id);
+    let score = 0;
+    let lives = 3;
+    let streak = 0;
+    let seconds = 60;
+    let questionNumber = 0;
+    let currentAnswer = null;
+    let locked = false;
+    let timerId = null;
+    let advanceId = null;
+
+    function shuffle(list) {
+      const copy = [...list];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function updateStats() {
+      $("time").textContent = seconds;
+      $("time").classList.toggle("time-low", seconds <= 10);
+      $("score").textContent = score;
+      $("lives").textContent = "❤️".repeat(lives) + "🖤".repeat(3 - lives);
+      $("streak").textContent = streak;
+    }
+
+    function nextQuestion() {
+      if (lives <= 0 || seconds <= 0) {
+        endGame();
+        return;
+      }
+
+      locked = false;
+      questionNumber++;
+
+      const answer = symbols[Math.floor(Math.random() * symbols.length)];
+      currentAnswer = answer;
+
+      $("roundLabel").textContent = `Wish ${questionNumber}`;
+      $("question").textContent = answer.wish;
+      $("prompt").textContent = answer.question;
+      $("paper").classList.remove("folded");
+      $("message").className = "message";
+      $("message").textContent = "Pick the paper-cut symbol that matches the wish!";
+
+      const wrongChoices = shuffle(symbols.filter((item) => item.id !== answer.id)).slice(0, 2);
+      const options = shuffle([answer, ...wrongChoices]);
+      const box = $("choices");
+      box.innerHTML = "";
+
+      options.forEach((symbol) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "choice";
+        button.innerHTML = `
+          <span class="choice-icon" aria-hidden="true">${symbol.icon}</span>
+          <strong>${symbol.name}</strong>
+        `;
+        button.setAttribute("aria-label", symbol.name);
+        button.addEventListener("click", () => pickSymbol(symbol, button));
+        box.appendChild(button);
+      });
+    }
+
+    function pickSymbol(symbol, button) {
+      if (locked) return;
+      locked = true;
+
+      const buttons = $("choices").querySelectorAll("button");
+      buttons.forEach((item) => item.disabled = true);
+
+      if (symbol.id === currentAnswer.id) {
+        streak++;
+        const bonus = streak >= 3 ? 50 : 0;
+        score += 100 + bonus;
+        button.classList.add("correct");
+        $("paper").classList.add("folded");
+        $("message").className = "message good";
+        $("message").innerHTML =
+          `<strong>Great cut! +${100 + bonus} points.</strong> ` +
+          `${streak >= 3 ? "Streak bonus! " : ""}${currentAnswer.fact}`;
+      } else {
+        lives--;
+        streak = 0;
+        seconds = Math.max(0, seconds - 4);
+        button.classList.add("wrong");
+        buttons.forEach((item) => {
+          if (item.textContent.includes(currentAnswer.name)) item.classList.add("correct");
+        });
+        $("message").className = "message try";
+        $("message").innerHTML =
+          `<strong>Oops! One life and 4 seconds lost.</strong> ` +
+          `${currentAnswer.name}: ${currentAnswer.fact}`;
+      }
+
+      updateStats();
+
+      advanceId = setTimeout(() => {
+        if (lives <= 0 || seconds <= 0) endGame();
+        else nextQuestion();
+      }, 1700);
+    }
+
+    function startGame() {
+      clearInterval(timerId);
+      clearTimeout(advanceId);
+
+      score = 0;
+      lives = 3;
+      streak = 0;
+      seconds = 60;
+      questionNumber = 0;
+
+      $("intro").classList.add("hidden");
+      $("endScreen").classList.add("hidden");
+      $("gameScreen").classList.remove("hidden");
+
+      updateStats();
+      nextQuestion();
+
+      timerId = setInterval(() => {
+        seconds--;
+        updateStats();
+        if (seconds <= 0) endGame();
+      }, 1000);
+    }
+
+    function endGame() {
+      clearInterval(timerId);
+      clearTimeout(advanceId);
+      $("gameScreen").classList.add("hidden");
+      $("endScreen").classList.remove("hidden");
+
+      $("finalScore").textContent = `Your score: ${score}`;
+
+      if (score >= 1000) {
+        $("endEmoji").textContent = "🏆";
+        $("endTitle").textContent = "Paper-cut champion!";
+        $("endMessage").textContent = "Amazing matching! You learned several wishes hidden in traditional motifs.";
+      } else if (score > 0) {
+        $("endEmoji").textContent = "🏮";
+        $("endTitle").textContent = "Lovely work!";
+        $("endMessage").textContent = "You made a start. Play again to discover more motifs and beat your score.";
+      } else {
+        $("endEmoji").textContent = "✂️";
+        $("endTitle").textContent = "Ready for another try?";
+        $("endMessage").textContent = "Take your time with the symbols, then see how many wishes you can match.";
+      }
+    }
+
+    $("startButton").addEventListener("click", startGame);
+    $("playAgainButton").addEventListener("click", startGame);
+  </script>
+</body>
+</html>
